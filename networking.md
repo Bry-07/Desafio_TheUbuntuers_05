@@ -1,36 +1,44 @@
-# Solución de Configuración de Red
+# Solución para la Configuración de Red (networking.md)
 
-**Autor:** [Nombre del integrante]
+*Autor:* Daniela Jazmin Torres Ramos  
+*Proyecto:* Solución de Infraestructura - InnovaCloud Solutions  
+*Materia:* Servidores en Plataformas Libres (SPL404)  
 
-## 1. Problema
+---
 
-El modo de red **NAT** por defecto en VirtualBox limita la comunicación entre máquinas virtuales y otros recursos corporativos, ya que cada VM queda aislada detrás de su propio NAT y solo puede iniciar conexiones hacia afuera, no recibirlas ni comunicarse directamente con otras VMs o con la red interna del cliente.
+## 1. Problema: Limitaciones del Modo NAT en un Entorno Colaborativo
 
-## 2. Modos de red en VirtualBox
+En la arquitectura actual de *InnovaCloud Solutions, las máquinas virtuales de desarrollo utilizan el modo de red predeterminado **NAT (Network Address Translation)* de VirtualBox. Esto genera varios inconvenientes técnicos críticos:
 
-| Modo | Descripción | Uso recomendado |
-|---|---|---|
-| **NAT** | La VM accede a internet a través del host, pero está aislada del resto de la red y de otras VMs. | Uso individual sin necesidad de comunicación entre equipos. |
-| **Puente (Bridged)** | La VM se conecta directamente a la red física del host, obteniendo su propia IP como si fuera un equipo más de la LAN. | Cuando la VM necesita ser accesible desde toda la red corporativa. |
-| **Red Interna (Internal Network)** | Las VMs se comunican entre sí de forma aislada, sin acceso a internet ni al host. | Entornos de laboratorio o pruebas cerradas entre VMs. |
+* *Incapacidad de Comunicación Inter-VM:* Las máquinas virtuales no pueden conectarse entre sí de forma directa, impidiendo el despliegue de entornos distribuidos (ej. un servidor web en una VM conectándose a una base de datos en otra VM).
+* *Sin Acceso Directo desde la Red Corporativa:* Los desarrolladores y administradores no pueden acceder a los servicios expuestos por la VM desde la red física local sin configurar reglas manuales de redirección de puertos (Port Forwarding).
+* *Direccionamiento Dinámico Repetido:* Las VMs reciben direcciones IP idénticas desde el servidor DHCP virtual de VirtualBox (generalmente 10.0.2.15), lo que imposibilita el enrutamiento de red y la resolución de nombres.
 
-### Modo propuesto: [Puente / Red Interna — elegir según justificación]
+---
 
-[Justificar la elección según las necesidades de comunicación de InnovaCloud Solutions.]
+## 2. Propuesta: Análisis de Modos de Red y Selección
 
-## 3. Configuración de IP estática con Netplan
+### Comparativa Técnica de Modos en VirtualBox:
 
+1. *NAT (Network Address Translation):* Aísla la VM de la red externa. Solo permite salida a Internet hacia afuera, pero bloquea las conexiones entrantes y la comunicación entre máquinas virtuales.
+2. *Red Interna (Internal Network):* Permite comunicación exclusiva entre VMs conectadas al mismo switch virtual dentro de VirtualBox, pero bloquea completamente el acceso a la red física e Internet.
+3. *Adaptador Puente (Bridged Adapter):* Conecta la interfaz virtual directamente a la tarjeta de red física del equipo host. La VM se convierte en un nodo real dentro de la subred corporativa con su propia dirección IP.
+
+### Selección de la Solución:
+Se propone cambiar el adaptador de red de las máquinas virtuales al modo *Adaptador Puente (Bridged)*. Esto permitirá que cada máquina virtual obtenga una dirección IP única y visible dentro de la LAN de la empresa, habilitando la comunicación directa entre las VMs, el acceso SSH desde las estaciones de trabajo de los desarrolladores y el despliegue de servicios colaborativos.
+
+---
+
+## 3. Configuración Paso a Paso de IP Estática con Netplan
+
+Para garantizar la estabilidad y disponibilidad constante de los servicios de desarrollo en el servidor Linux, se configurará una IP estática mediante *Netplan*.
+
+### Paso 1: Identificar la interfaz de red activa
 ```bash
-# Identificar la interfaz de red
-ip a
-
-# Editar el archivo de configuración de Netplan
-sudo nano /etc/netplan/00-installer-config.yaml
-```
-
-```yaml
-network:
+ip link show                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        sudo nano /etc/netplan/01-netcfg.yaml
+[10:32, 22/8/2026] RamosSPL: contenido estructurado en formato YAML                network:
   version: 2
+  renderer: networkd
   ethernets:
     enp0s3:
       dhcp4: no
@@ -40,18 +48,21 @@ network:
         - to: default
           via: 192.168.1.1
       nameservers:
-        addresses: [8.8.8.8, 8.8.4.4]
-```
+        addresses:
+          - 1.1.1.1
+          - 8.8.8.8
+[10:33, 22/8/2026] RamosSPL: Aplicar y validar la configuración                       # Asignar permisos estrictos de lectura/escritura únicamente al propietario
+sudo chmod 600 /etc/netplan/01-netcfg.yaml
 
-```bash
-# Validar y aplicar la configuración
+# Probar la configuración antes de hacerla permanente
 sudo netplan try
+
+# Aplicar los cambios en el sistema
 sudo netplan apply
 
-# Verificar la nueva IP asignada
-ip a
-```
+# Verificar que la IP estática haya sido asignada a la interfaz
+ip addr show enp0s3
 
-## 4. Conclusión
-
-[Explicar cómo el modo de red elegido junto con la IP estática resuelve el problema de comunicación entre VMs y recursos corporativos.]
+# Probar la conectividad con la puerta de enlace e Internet
+ping -c 4 192.168.1.1
+ping -c 4 1.1.1.1
