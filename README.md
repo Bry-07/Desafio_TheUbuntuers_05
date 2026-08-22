@@ -1,4 +1,4 @@
-# [The Ubuntuers 05] — Consultoría TI para InnovaCloud Solutions
+# The Ubuntuers 05 — Consultoría TI para InnovaCloud Solutions
 
 ## Sobre nosotros
 **[The Ubuntuers 05]** es la firma de consultoría en TI contratada por **InnovaCloud Solutions** para diagnosticar y resolver los problemas críticos de su infraestructura de red, almacenamiento, gestión de software y diagnóstico de servicios.
@@ -7,11 +7,11 @@
 
 | Nombre | Rol / Área a cargo |
 |---|---|
-| [William Hernández] | Almacenamiento (storage.md) |
-| [Joel Recinos]      | Gestión de paquetes (packages.md) |
-| [Daniela Torres]    | Configuración de red (networking.md) |
-| [Joel Recinos]      | Diagnóstico (diagnostics.md) |
-| [Bryan Anaya]       | Coordinación / README |
+| William Hernández | Almacenamiento (storage.md) |
+| Joel Recinos      | Gestión de paquetes (packages.md) |
+| Daniela Torres    | Configuración de red (networking.md) |
+| Joel Recinos      | Diagnóstico (diagnostics.md) |
+| Bryan Anaya       | Coordinación / README |
 
 ## Resumen ejecutivo del caso
 
