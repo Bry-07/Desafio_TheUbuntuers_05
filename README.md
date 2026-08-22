@@ -1,7 +1,7 @@
 # The Ubuntuers 05 — Consultoría TI para InnovaCloud Solutions
 
 ## Sobre nosotros
-**[The Ubuntuers 05]** es la firma de consultoría en TI contratada por **InnovaCloud Solutions** para diagnosticar y resolver los problemas críticos de su infraestructura de red, almacenamiento, gestión de software y diagnóstico de servicios.
+**The Ubuntuers 05** es la firma de consultoría en TI contratada por **InnovaCloud Solutions** para diagnosticar y resolver los problemas críticos de su infraestructura de red, almacenamiento, gestión de software y diagnóstico de servicios.
 
 ## Integrantes del equipo
 
@@ -32,8 +32,10 @@ Nuestra propuesta integral aborda cada punto en un documento independiente:
 ## Enlaces de entrega
 
 - 🎥 Video de la defensa: [enlace aquí]
-- 📁 Repositorio: [[enlace a este mismo repo](https://github.com/Bry-07/Desafio_TheUbuntuers_05.git)]
+- 📁 Repositorio: [[El enlace dirigirá a este mismo repo](https://github.com/Bry-07/Desafio_TheUbuntuers_05.git)]
 
 ## Cómo usar este repositorio
 
 Cada archivo `.md` sigue el mismo formato: **Problema → Propuesta → Comandos/Ejemplos**, y cada sección está firmada por el integrante que la redactó.
+
+#Hecho por - Bryan Anaya
