@@ -1,4 +1,4 @@
-[10:32, 22/8/2026] RamosSPL: # Solución para la Configuración de Red (networking.md)
+# Solución para la Configuración de Red (networking.md)
 
 *Autor:* Daniela Jazmin Torres Ramos  
 *Proyecto:* Solución de Infraestructura - InnovaCloud Solutions  
