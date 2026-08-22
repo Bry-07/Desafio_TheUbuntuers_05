@@ -31,7 +31,7 @@ Nuestra propuesta integral aborda cada punto en un documento independiente:
 
 ## Enlaces de entrega
 
-- 🎥 Video de la defensa: [enlace aquí]
+- 🎥 Video de la defensa: [[El enlace al video aquí](https://drive.google.com/file/d/1pIGlO0FOKTjt2yawNQ2NHG1x8ohdsVNS/view?usp=sharing)]
 - 📁 Repositorio: [[El enlace dirigirá a este mismo repo](https://github.com/Bry-07/Desafio_TheUbuntuers_05.git)]
 
 ## Cómo usar este repositorio
