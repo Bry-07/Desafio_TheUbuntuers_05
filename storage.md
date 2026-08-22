@@ -1,6 +1,6 @@
 # Solución de Almacenamiento
 
-**Autor:** [Nombre del integrante]
+**Autor:** [William Antonio Hernández Iraheta]
 
 ## 1. Problema
 
