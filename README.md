@@ -38,4 +38,4 @@ Nuestra propuesta integral aborda cada punto en un documento independiente:
 
 Cada archivo `.md` sigue el mismo formato: **Problema → Propuesta → Comandos/Ejemplos**, y cada sección está firmada por el integrante que la redactó.
 
-#Hecho por - Bryan Anaya
+##Hecho por - Bryan Anaya
