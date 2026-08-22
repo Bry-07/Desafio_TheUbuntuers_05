@@ -24,7 +24,7 @@ InnovaCloud Solutions presentaba cuatro problemáticas críticas:
 
 Nuestra propuesta integral aborda cada punto en un documento independiente:
 
-- 📄 [storage.md](./storage.md) — Solución de almacenamiento (RAID)
+- 📄 [storage.md](./storage.md) — Solución de almacenamiento (RAID5)
 - 📄 [packages.md](./packages.md) — Gestión de paquetes (repositorio espejo apt)
 - 📄 [networking.md](./networking.md) — Configuración de red (VirtualBox + Netplan)
 - 📄 [diagnostics.md](./diagnostics.md) — Verificación y diagnóstico de red
@@ -32,7 +32,7 @@ Nuestra propuesta integral aborda cada punto en un documento independiente:
 ## Enlaces de entrega
 
 - 🎥 Video de la defensa: [enlace aquí]
-- 📁 Repositorio: [enlace a este mismo repo]
+- 📁 Repositorio: [[enlace a este mismo repo](https://github.com/Bry-07/Desafio_TheUbuntuers_05.git)]
 
 ## Cómo usar este repositorio
 
